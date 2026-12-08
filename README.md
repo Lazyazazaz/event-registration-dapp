@@ -1,91 +1,80 @@
-# 🏗 Scaffold-ETH 2
+# Децентрализованная система регистрации участников мероприятия
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+Итоговый проект по дисциплине «Основы технологии блокчейн» (УрФУ).
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+Веб-приложение позволяет зарегистрировать адрес кошелька на студенческий семинар, проверить статус регистрации и узнать количество участников. Данные хранятся в смарт-контракте Ethereum. Повторная регистрация с одного адреса запрещена.
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+## Функциональность
 
-⚙️ Built using NextJS, RainbowKit, Foundry/Hardhat, Wagmi, Viem, and Typescript.
+- Подключение кошелька MetaMask.
+- Регистрация участника с подтверждением транзакции.
+- Просмотр статуса регистрации подключённого адреса и количества участников.
+- Создание события `ParticipantRegistered` при успешной регистрации.
+- Отображение ожидания, успеха и ошибки транзакции.
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## Технологии
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+Solidity, Hardhat 3, Rocketh, Scaffold-ETH-2, Next.js, TypeScript, MetaMask, Mocha и Chai.
 
-## Requirements
+## Запуск
 
-Before you begin, you need to install the following tools:
+Необходимы Node.js, Yarn и MetaMask. Команды ниже предназначены для Windows (в других ОС вместо `yarn.cmd` используется `yarn`).
 
-- [Node (>= v22.13.0)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
-
-## Quickstart
-
-To get started with Scaffold-ETH 2, follow the steps below:
-
-1. Install the latest version of Scaffold-ETH 2
-
-```
-npx create-eth@latest
+```cmd
+git clone https://github.com/Lazyazazaz/event-registration-dapp.git
+cd event-registration-dapp
+yarn.cmd install
 ```
 
-This command will install all the necessary packages and dependencies, so it might take a while.
+В первом терминале запустить локальную сеть и оставить её работающей:
 
-> [!NOTE]
-> You can also initialize your project with one of our extensions to add specific features or starter-kits. Learn more in our [extensions documentation](https://docs.scaffoldeth.io/extensions/).
-
-2. Run a local network in the first terminal:
-
-```
-yarn chain
+```cmd
+yarn.cmd chain
 ```
 
-This command starts a local Ethereum network that runs on your local machine and can be used for testing and development. Learn how to [customize your network configuration](https://docs.scaffoldeth.io/quick-start/environment#1-initialize-a-local-blockchain).
+Во втором терминале, в корне проекта, развернуть контракты:
 
-3. On a second terminal, deploy the test contract:
-
-```
-yarn deploy
+```cmd
+yarn.cmd deploy
 ```
 
-This command deploys a test smart contract to the local network. You can find more information about how to customize your contract and deployment script in our [documentation](https://docs.scaffoldeth.io/quick-start/environment#2-deploy-your-smart-contract).
+В третьем терминале, в корне проекта, запустить веб-интерфейс:
 
-4. On a third terminal, start your NextJS app:
-
-```
-yarn start
+```cmd
+yarn.cmd start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+Открыть http://localhost:3000. Страница регистрации доступна по адресу http://localhost:3000/register.
 
-**What's next**:
+Для подключения MetaMask использовать локальную сеть Hardhat:
 
-Visit the [What's next section of our docs](https://docs.scaffoldeth.io/quick-start/environment#whats-next) to learn how to:
+- RPC: `http://127.0.0.1:8545`
+- Chain ID: `31337`
+- Символ валюты: `ETH`
 
-- Edit your smart contracts
-- Edit your deployment scripts
-- Customize your frontend
-- Edit the app config
-- Writing and running tests
-- [Setting up external services and API keys](https://docs.scaffoldeth.io/deploying/deploy-smart-contracts#configuration-of-third-party-services-for-production-grade-apps)
+Использовать тестовый аккаунт Hardhat. Тестовые ключи предназначены только для локальной сети. Не переводить на эти адреса реальные средства. После перезапуска локальной сети при ошибке nonce может потребоваться очистить локальные данные активности и nonce в MetaMask для сети Hardhat.
 
-## Documentation
+## Автоматические тесты
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn all the technical details and guides of Scaffold-ETH 2.
+Из корня проекта:
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+```cmd
+cd packages\hardhat
+yarn.cmd hardhat test test/EventRegistration.test.ts --network hardhat
+```
 
-## Contributing to Scaffold-ETH 2
+Проверяются успешная регистрация, событие `ParticipantRegistered` и запрет повторной регистрации. При выполнении проекта все три теста пройдены (`3 passing`).
 
-We welcome contributions to Scaffold-ETH 2!
+## Основные файлы
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+- `packages/hardhat/contracts/EventRegistration.sol` — смарт-контракт.
+- `packages/hardhat/deploy/01_deploy_registration.ts` — скрипт развёртывания.
+- `packages/hardhat/test/EventRegistration.test.ts` — автоматические тесты.
+- `packages/nextjs/app/page.tsx` — страница чтения данных.
+- `packages/nextjs/app/register/page.tsx` — страница регистрации.
+
+Файл `packages/nextjs/contracts/deployedContracts.ts` формируется при развёртывании. Выполните `yarn.cmd deploy` перед запуском интерфейса.
+
+Проект рассчитан на одно мероприятие. Уникальность регистрации обеспечивается на уровне адреса кошелька, а не физического лица.
+
+Основа проекта — [Scaffold-ETH-2](https://github.com/scaffold-eth/scaffold-eth-2).
